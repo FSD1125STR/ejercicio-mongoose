@@ -8,18 +8,13 @@ import {
   deleteProduct,
 } from "../controllers/productController.js";
 
-const productRoutes = express.Router();
+const productRouter = express.Router();
 
-productRoutes.get("/", getAllProducts);
+productRouter.get("/", getAllProducts);
+productRouter.get("/:id", getOneProduct);
+productRouter.post("/", createProduct);
+productRouter.put("/:id", updateProduct);
+productRouter.patch("/:id/stock", changeProductStock);
+productRouter.delete("/:id", deleteProduct);
 
-productRoutes.get("/:id", getOneProduct);
-
-productRoutes.post("/", createProduct);
-
-productRoutes.put("/:id", updateProduct);
-
-productRoutes.patch("/:id/stock", changeProductStock);
-
-productRoutes.delete("/:id", deleteProduct);
-
-export default productRoutes;
+export default productRouter;

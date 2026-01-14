@@ -1,13 +1,15 @@
 import express from "express";
 import _dotenv from "dotenv/config";
 import connectDB from "./db/config.js";
-import productRoutes from "./routes/productRoutes.js";
+import productRouter from "./routes/productRoutes.js";
+import cartRouter from "./routes/cartRoutes.js";
 import errorHandler from "./middlewares/errorMiddleware.js";
 
 const app = express();
 app.use(express.json()); // Para convertir el cuerpo de la solicitud en JSON
 
-app.use("/api/products", productRoutes);
+app.use("/api/products", productRouter);
+app.use("/api/carts", cartRouter);
 
 app.get("/", (req, res) => {
   res.send("Hello, World!");
