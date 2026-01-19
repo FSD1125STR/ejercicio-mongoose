@@ -11,15 +11,12 @@ import {
 const productRoutes = express.Router();
 
 productRoutes.get("/", getAllProducts);
-
 productRoutes.get("/:id", getOneProduct);
-
 productRoutes.post("/", createProduct);
-
 productRoutes.put("/:id", updateProduct);
-
 productRoutes.patch("/:id/stock", changeProductStock);
-
 productRoutes.delete("/:id", deleteProduct);
+
+
 
 export default productRoutes;

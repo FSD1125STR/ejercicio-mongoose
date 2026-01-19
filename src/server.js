@@ -7,7 +7,7 @@ import errorHandler from "./middlewares/errorMiddleware.js";
 const app = express();
 app.use(express.json()); // Para convertir el cuerpo de la solicitud en JSON
 
-app.use("/api/products", productRoutes);
+import orderRoutes from "./routes/orderRoutes.js";
 
 app.get("/", (req, res) => {
   res.send("Hello, World!");
@@ -15,6 +15,9 @@ app.get("/", (req, res) => {
 
 // Manejo de errores después de TODAS las rutas
 app.use(errorHandler);
+app.use('/product', productRoutes);
+app.use('/order', orderRoutes);
+
 
 const PORT = process.env.PORT;
 

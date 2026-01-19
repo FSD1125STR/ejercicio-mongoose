@@ -13,7 +13,7 @@ const productSchema = new Schema(
       required: [true, "El precio del producto es obligatorio"],
       min: [0, "El precio del producto no puede ser negativo"],
     },
-    inStock: {
+    available: {
       type: Boolean,
       default: true,
     },
